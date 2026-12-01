@@ -97,7 +97,7 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Failure Logger")
-        # Show unexpected errors in a pop-up (there is no console in the .exe).
+        # Show unexpected errors in a pop-up (the .bat opens it without a console).
         self.report_callback_exception = lambda *exc: messagebox.showerror(
             "Unexpected error", "".join(traceback.format_exception(*exc))[-1500:])
         self.minsize(760, 560)
