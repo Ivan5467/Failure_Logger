@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Local settings and logged data stay on your machine
+config.json
+data/

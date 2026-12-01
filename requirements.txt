@@ -1,0 +1,2 @@
+# Only needed for "Export to Excel". Everything else uses the Python standard library.
+openpyxl>=3.0
