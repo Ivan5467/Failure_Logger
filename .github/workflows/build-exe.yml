@@ -1,0 +1,36 @@
+name: Build Windows exe
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: |
+          python -m pip install --upgrade pip pyinstaller openpyxl
+          python -m unittest discover -s tests
+      - name: Build exe
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name "Failure Logger" --hidden-import openpyxl "Failure Logger.pyw"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Failure-Logger-exe
+          path: dist/Failure Logger.exe
+      - name: Attach exe to release (tags starting with v only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Failure Logger.exe

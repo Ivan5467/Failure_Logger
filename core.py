@@ -18,10 +18,16 @@ import json
 import os
 import re
 import shutil
+import sys
 from collections import Counter
 from datetime import datetime
 
-APP_DIR = os.path.dirname(os.path.abspath(__file__))
+# When packaged as an .exe, keep config.json and data/ next to the .exe itself
+# (not in the temporary folder the .exe unpacks into).
+if getattr(sys, "frozen", False):
+    APP_DIR = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    APP_DIR = os.path.dirname(os.path.abspath(__file__))
 LOCAL_CONFIG = os.path.join(APP_DIR, "config.json")
 DEFAULT_DATA_DIR = os.path.join(APP_DIR, "data")
 

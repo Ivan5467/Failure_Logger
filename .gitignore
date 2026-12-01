@@ -3,3 +3,6 @@ __pycache__/
 # Local settings and logged data stay on your machine
 config.json
 data/
+build/
+dist/
+*.spec

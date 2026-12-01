@@ -16,13 +16,15 @@ Each failure is saved with these columns: **Date, Time, Serial Number, Test Type
 
 ## Use the window
 
-Double-click `failure_logger.py`, or run:
+Pick one of these:
 
-```
-python failure_logger.py
-```
+- **Double-click `Failure Logger.pyw`.** The window opens with no console. This needs Python installed.
+- **Use `Failure Logger.exe`.** This doesn't need Python. To get it, either:
+  - double-click `build_exe.bat` (builds `dist\Failure Logger.exe` on your PC; needs Python once, for the build), or
+  - download it from GitHub: open the **Actions** tab, then the latest **Build Windows exe** run, then **Artifacts**. If you push a tag that starts with `v` (e.g. `v1.0`), the `.exe` is also attached to a Release.
 
-On Windows you can rename it to `failure_logger.pyw` so no console window opens.
+  The `.exe` keeps its `data` folder and `config.json` next to itself, so put it in its own folder. You can then make a desktop shortcut to it.
+- Run `python failure_logger.py` in a console.
 
 | Tab | What it does |
 |---|---|
