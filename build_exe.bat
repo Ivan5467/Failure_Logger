@@ -6,7 +6,7 @@ echo Installing build tools...
 python -m pip install --upgrade pyinstaller openpyxl || goto :error
 echo Building...
 python -m PyInstaller --noconfirm --clean --onefile --windowed ^
-    --name "Failure Logger" --hidden-import openpyxl "Failure Logger.pyw" || goto :error
+    --name "Failure Logger" --hidden-import openpyxl gui.py || goto :error
 echo.
 echo Done: "%~dp0dist\Failure Logger.exe"
 echo Copy it anywhere you like. Its data folder and settings are created next to it.

@@ -4,11 +4,11 @@ cd /d "%~dp0"
 
 rem pythonw / pyw start the window without leaving a console open.
 where pythonw >nul 2>nul && (
-    start "" pythonw "Failure Logger.pyw"
+    start "" pythonw failure_logger.py
     exit /b 0
 )
 where pyw >nul 2>nul && (
-    start "" pyw "Failure Logger.pyw"
+    start "" pyw failure_logger.py
     exit /b 0
 )
 

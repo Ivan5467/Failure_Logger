@@ -24,7 +24,7 @@ jobs:
       - name: Build exe
         run: >
           python -m PyInstaller --noconfirm --clean --onefile --windowed
-          --name "Failure Logger" --hidden-import openpyxl "Failure Logger.pyw"
+          --name "Failure Logger" --hidden-import openpyxl gui.py
       - uses: actions/upload-artifact@v4
         with:
           name: Failure-Logger-exe

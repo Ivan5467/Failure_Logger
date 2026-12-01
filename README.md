@@ -19,7 +19,6 @@ Each failure is saved with these columns: **Date, Time, Serial Number, Test Type
 Pick one of these:
 
 - **Double-click `Open Failure Logger.bat`.** The window opens and the console closes straight away. This needs Python installed. To get a desktop icon, right-click the `.bat` file and choose **Send to → Desktop (create shortcut)**.
-- Or double-click `Failure Logger.pyw`, which does the same thing.
 - **Use `Failure Logger.exe`.** This doesn't need Python. To get it, either:
   - double-click `build_exe.bat` (builds `dist\Failure Logger.exe` on your PC; needs Python once, for the build), or
   - download it from GitHub: open the **Actions** tab, then the latest **Build Windows exe** run, then **Artifacts**. If you push a tag that starts with `v` (e.g. `v1.0`), the `.exe` is also attached to a Release.
