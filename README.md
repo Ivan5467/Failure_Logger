@@ -18,7 +18,8 @@ Each failure is saved with these columns: **Date, Time, Serial Number, Test Type
 
 Pick one of these:
 
-- **Double-click `Failure Logger.pyw`.** The window opens with no console. This needs Python installed.
+- **Double-click `Open Failure Logger.bat`.** The window opens and the console closes straight away. This needs Python installed. To get a desktop icon, right-click the `.bat` file and choose **Send to → Desktop (create shortcut)**.
+- Or double-click `Failure Logger.pyw`, which does the same thing.
 - **Use `Failure Logger.exe`.** This doesn't need Python. To get it, either:
   - double-click `build_exe.bat` (builds `dist\Failure Logger.exe` on your PC; needs Python once, for the build), or
   - download it from GitHub: open the **Actions** tab, then the latest **Build Windows exe** run, then **Artifacts**. If you push a tag that starts with `v` (e.g. `v1.0`), the `.exe` is also attached to a Release.
@@ -28,7 +29,7 @@ Pick one of these:
 
 | Tab | What it does |
 |---|---|
-| Log failure | Pick the unit and enter the serial number. Everything else is optional. Press Enter to save (works with barcode scanners). |
+| Log failure | Pick the unit and enter the serial number. Everything else is optional. Press Enter to save (works with barcode scanners). **Add reason...** and **Remove reason** change the selected unit's reason list. **Save to list** keeps an "Other" reason you typed. |
 | Search & reports | Find a serial number in every unit, including archived ones. Count failures by unit, test type and reason, filtered by dates. |
 | Units & reasons | Add, rename, archive and restore unit types. Edit each unit's failure reasons. |
 | Settings | Data folder (can be a shared network drive), file naming pattern, test types, number of backups, Excel export. |

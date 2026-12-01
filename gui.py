@@ -194,8 +194,16 @@ class App(tk.Tk):
         self.reason_cb = row("Failure reason", ttk.Combobox(form, textvariable=self.reason_var,
                                                              state="readonly"))
         self.reason_cb.bind("<<ComboboxSelected>>", lambda e: self.on_reason_selected())
+        rb = ttk.Frame(form)
+        rb.grid(row=r - 1, column=2, sticky="w", padx=6)
+        ttk.Button(rb, text="Add reason...", command=self.reason_add).pack(side="left")
+        ttk.Button(rb, text="Remove reason", command=self.reason_remove).pack(
+            side="left", padx=4)
         self.other_entry = row("Other reason", ttk.Entry(form, textvariable=self.other_var,
                                                          state="disabled"))
+        self.save_other_btn = ttk.Button(form, text="Save to list", state="disabled",
+                                         command=self.reason_save_other)
+        self.save_other_btn.grid(row=r - 1, column=2, sticky="w", padx=6)
         row("Operator", ttk.Entry(form, textvariable=self.operator_var), "remembered")
         row("Notes", ttk.Entry(form, textvariable=self.notes_var))
 
@@ -227,10 +235,63 @@ class App(tk.Tk):
     def on_reason_selected(self):
         is_other = self.reason_var.get() == OTHER
         self.other_entry.configure(state="normal" if is_other else "disabled")
+        self.save_other_btn.configure(state="normal" if is_other else "disabled")
         if is_other:
             self.other_entry.focus_set()
         else:
             self.other_var.set("")
+
+    def _add_reason_to_unit(self, text):
+        """Add a reason to the selected unit's list and select it."""
+        unit = self.unit_var.get()
+        text = (text or "").strip()
+        if not unit:
+            return self.error("Choose a unit type first.")
+        if not text:
+            return
+        if text == OTHER:
+            return self.error("That name is reserved.")
+        reasons = self.lg.get_reasons(unit)
+        if text.lower() in (x.lower() for x in reasons):
+            return self.error(f"'{text}' is already in the list for {unit}.")
+        try:
+            self.lg.set_reasons(unit, reasons + [text])
+        except LoggerError as e:
+            return self.error(e)
+        self.on_unit_selected()
+        self.reason_var.set(text)
+        self.on_reason_selected()
+        self.refresh_units_tab()
+        self.status_var.set(f"Added reason '{text}' to {unit}")
+
+    def reason_add(self):
+        unit = self.unit_var.get()
+        if not unit:
+            return self.error("Choose a unit type first.")
+        text = simpledialog.askstring("Add failure reason",
+                                      f"New failure reason for {unit}:", parent=self)
+        self._add_reason_to_unit(text)
+
+    def reason_save_other(self):
+        self._add_reason_to_unit(self.other_var.get())
+
+    def reason_remove(self):
+        unit, reason = self.unit_var.get(), self.reason_var.get()
+        if not unit or reason in ("", OTHER):
+            return self.error("Choose the failure reason to remove from the list first.")
+        if not messagebox.askyesno(
+                "Remove failure reason",
+                f"Remove '{reason}' from the list for {unit}?\n\n"
+                "Failures already logged with this reason are not changed.", parent=self):
+            return
+        try:
+            self.lg.set_reasons(unit, [x for x in self.lg.get_reasons(unit) if x != reason])
+        except LoggerError as e:
+            return self.error(e)
+        self.reason_var.set("")
+        self.on_unit_selected()
+        self.refresh_units_tab()
+        self.status_var.set(f"Removed reason '{reason}' from {unit}")
 
     def refresh_recent(self):
         self.recent_tree.delete(*self.recent_tree.get_children())
